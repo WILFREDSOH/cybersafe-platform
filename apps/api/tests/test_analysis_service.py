@@ -1,6 +1,7 @@
 import pytest
 
 from cybersafe_api.domain.analysis.services.analysis_service import AnalysisService
+from cybersafe_api.domain.analysis.value_objects.risk_factor import RiskFactor
 from cybersafe_api.domain.analysis.value_objects.risk_level import RiskLevel
 
 
@@ -27,13 +28,41 @@ def test_determine_risk_level_rejects_invalid_score() -> None:
 
 
 def test_create_result_builds_analysis_result() -> None:
+    factors = [
+        RiskFactor(
+            name="password_security",
+            score=20,
+            weight=0.20,
+        ),
+        RiskFactor(
+            name="network_exposure",
+            score=80,
+            weight=0.25,
+        ),
+        RiskFactor(
+            name="configuration",
+            score=30,
+            weight=0.20,
+        ),
+        RiskFactor(
+            name="software_security",
+            score=70,
+            weight=0.20,
+        ),
+        RiskFactor(
+            name="data_protection",
+            score=40,
+            weight=0.15,
+        ),
+    ]
+
     result = AnalysisService.create_result(
-        score=30,
+        factors=factors,
         summary="The analyzed asset presents a moderate security risk.",
     )
 
-    assert result.score == 30
-    assert result.risk_level == RiskLevel.MEDIUM
+    assert result.score == 50
+    assert result.risk_level == RiskLevel.HIGH
     assert result.summary == (
         "The analyzed asset presents a moderate security risk."
     )

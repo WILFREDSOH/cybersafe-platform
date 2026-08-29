@@ -1,9 +1,13 @@
 from cybersafe_api.domain.analysis.entities.analysis_result import AnalysisResult
+from cybersafe_api.domain.analysis.services.risk_score_calculator import (
+    RiskScoreCalculator,
+)
+from cybersafe_api.domain.analysis.value_objects.risk_factor import RiskFactor
 from cybersafe_api.domain.analysis.value_objects.risk_level import RiskLevel
 
 
 class AnalysisService:
-    """Provides domain logic for evaluating security analysis scores."""
+    """Provides domain logic for evaluating security analyses."""
 
     @staticmethod
     def determine_risk_level(score: int) -> RiskLevel:
@@ -23,8 +27,13 @@ class AnalysisService:
         return RiskLevel.CRITICAL
 
     @classmethod
-    def create_result(cls, score: int, summary: str) -> AnalysisResult:
-        """Create an analysis result from a score and a summary."""
+    def create_result(
+        cls,
+        factors: list[RiskFactor],
+        summary: str,
+    ) -> AnalysisResult:
+        """Create an analysis result from weighted risk factors."""
+        score = RiskScoreCalculator.calculate_weighted_score(factors)
         risk_level = cls.determine_risk_level(score)
 
         return AnalysisResult(

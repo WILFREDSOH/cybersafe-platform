@@ -5,6 +5,7 @@ from cybersafe_api.api.v1.schemas.analysis import (
     AnalysisResponse,
 )
 from cybersafe_api.domain.analysis.services.analysis_service import AnalysisService
+from cybersafe_api.domain.analysis.value_objects.risk_factor import RiskFactor
 
 router = APIRouter(
     prefix="/analysis",
@@ -17,9 +18,18 @@ router = APIRouter(
     response_model=AnalysisResponse,
 )
 async def analyze(request: AnalysisRequest) -> AnalysisResponse:
-    """Analyze a security score and return the corresponding risk level."""
+    """Analyze security factors and return the resulting risk level."""
+    factors = [
+        RiskFactor(
+            name=factor.name,
+            score=factor.score,
+            weight=factor.weight,
+        )
+        for factor in request.factors
+    ]
+
     result = AnalysisService.create_result(
-        score=request.score,
+        factors=factors,
         summary=request.summary,
     )
 
