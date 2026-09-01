@@ -26,9 +26,7 @@ def test_create_analysis_returns_analysis_result() -> None:
 
     assert data["score"] == 30
     assert data["risk_level"] == "medium"
-    assert data["summary"] == (
-        "The analyzed asset presents a moderate security risk."
-    )
+    assert data["summary"] == ("The analyzed asset presents a moderate security risk.")
 
 
 def test_create_analysis_accepts_critical_score() -> None:
@@ -52,9 +50,7 @@ def test_create_analysis_accepts_critical_score() -> None:
 
     assert data["score"] == 90
     assert data["risk_level"] == "critical"
-    assert data["summary"] == (
-        "The analyzed asset presents a critical security risk."
-    )
+    assert data["summary"] == ("The analyzed asset presents a critical security risk.")
 
 
 def test_create_analysis_rejects_empty_summary() -> None:
@@ -146,6 +142,4 @@ def test_create_analysis_calculates_score_from_risk_factors() -> None:
 
     assert data["score"] == 50
     assert data["risk_level"] == "high"
-    assert data["summary"] == (
-        "The analyzed asset presents a moderate security risk."
-    )
+    assert data["summary"] == ("The analyzed asset presents a moderate security risk.")

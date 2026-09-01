@@ -63,6 +63,4 @@ def test_create_result_builds_analysis_result() -> None:
 
     assert result.score == 50
     assert result.risk_level == RiskLevel.HIGH
-    assert result.summary == (
-        "The analyzed asset presents a moderate security risk."
-    )
+    assert result.summary == ("The analyzed asset presents a moderate security risk.")

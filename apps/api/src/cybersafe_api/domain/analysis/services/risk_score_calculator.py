@@ -15,9 +15,6 @@ class RiskScoreCalculator:
         if abs(total_weight - 1.0) > 1e-9:
             raise ValueError("Weights must sum to 1.")
 
-        weighted_score = sum(
-            factor.score * factor.weight
-            for factor in factors
-        )
+        weighted_score = sum(factor.score * factor.weight for factor in factors)
 
         return round(weighted_score)
