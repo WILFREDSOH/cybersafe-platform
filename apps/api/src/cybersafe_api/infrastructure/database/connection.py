@@ -23,3 +23,13 @@ SessionLocal = sessionmaker(
     autoflush=False,
     autocommit=False,
 )
+
+
+def get_db():
+    """Provide a database session for FastAPI dependencies."""
+    db = SessionLocal()
+
+    try:
+        yield db
+    finally:
+        db.close()
