@@ -10,8 +10,15 @@ class RegisterRequest(BaseModel):
     last_name: str = Field(min_length=1, max_length=100)
 
 
+class LoginRequest(BaseModel):
+    """Request schema for user login."""
+
+    email: EmailStr
+    password: str = Field(min_length=1, max_length=128)
+
+
 class UserResponse(BaseModel):
-    """Response schema representing a registered user."""
+    """Response schema representing a user."""
 
     model_config = ConfigDict(from_attributes=True)
 
@@ -19,3 +26,10 @@ class UserResponse(BaseModel):
     email: EmailStr
     first_name: str
     last_name: str
+
+
+class TokenResponse(BaseModel):
+    """Response schema containing an access token."""
+
+    access_token: str
+    token_type: str = "bearer"

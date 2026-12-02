@@ -1,10 +1,15 @@
-from cybersafe_api.infrastructure.database.models.user import User
+from cybersafe_api.infrastructure.database.models import User
 from cybersafe_api.infrastructure.database.repositories.user import UserRepository
-from cybersafe_api.security.password import hash_password
+from cybersafe_api.security.jwt import create_access_token
+from cybersafe_api.security.password import hash_password, verify_password
 
 
 class UserAlreadyExistsError(Exception):
     """Raised when attempting to register an already existing user."""
+
+
+class InvalidCredentialsError(Exception):
+    """Raised when authentication credentials are invalid."""
 
 
 class AuthService:
@@ -23,7 +28,6 @@ class AuthService:
     ) -> User:
         """Register a new user."""
         existing_user = self.user_repository.get_by_email(email)
-
         if existing_user is not None:
             raise UserAlreadyExistsError
 
@@ -35,3 +39,20 @@ class AuthService:
             first_name=first_name,
             last_name=last_name,
         )
+
+    def login(
+        self,
+        *,
+        email: str,
+        password: str,
+    ) -> str:
+        """Authenticate a user and return an access token."""
+        user = self.user_repository.get_by_email(email)
+
+        if user is None or not verify_password(password, user.password_hash):
+            raise InvalidCredentialsError
+
+        if not user.is_active:
+            raise InvalidCredentialsError
+
+        return create_access_token(str(user.id))
