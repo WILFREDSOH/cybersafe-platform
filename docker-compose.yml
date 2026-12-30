@@ -4,18 +4,36 @@ services:
     container_name: cybersafe-postgres
     restart: unless-stopped
     environment:
-      POSTGRES_DB: cybersafe
-      POSTGRES_USER: cybersafe
-      POSTGRES_PASSWORD: cybersafe_dev_password
+      POSTGRES_DB: ${POSTGRES_DB:?required}
+      POSTGRES_USER: ${POSTGRES_USER:?required}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?required}
     ports:
-      - "127.0.0.1:5432:5432"
+      - "127.0.0.1:${POSTGRES_PORT:-5432}:5432"
     volumes:
       - cybersafe_postgres_data:/var/lib/postgresql/data
     healthcheck:
-      test: ["CMD-SHELL", "pg_isready -U cybersafe -d cybersafe"]
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
       interval: 5s
       timeout: 5s
       retries: 5
 
+  postgres-test:
+    profiles: [test]
+    image: postgres:17
+    environment:
+      POSTGRES_DB: cybersafe_test
+      POSTGRES_USER: cybersafe_test
+      POSTGRES_PASSWORD: ${TEST_POSTGRES_PASSWORD:-}
+    ports:
+      - "127.0.0.1:5433:5432"
+    volumes:
+      - cybersafe_test_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U cybersafe_test -d cybersafe_test"]
+      interval: 2s
+      timeout: 5s
+      retries: 15
+
 volumes:
   cybersafe_postgres_data:
+  cybersafe_test_data:
