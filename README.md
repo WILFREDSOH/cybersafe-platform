@@ -202,19 +202,82 @@ Architecture Sprints
  
  Sprint Architecture 8 — Monitoring
 
-## Development Environment
+## Démarrage local de l’API
 
-The current development environment is based on:
+Depuis la racine du dépôt, avec Python 3.13 ou supérieur et Docker Compose.
 
-- Windows 11
-- WSL2
-- Ubuntu
-- Docker Desktop
-- Git
-- Node.js
-- Python
-- pnpm
+```bash
+python3 -m venv .venv
+source .venv/bin/activate
+python -m pip install -e 'apps/api[dev]'
+```
 
+Pour une installation neuve uniquement, créer le fichier local avec trois
+secrets indépendants. Cette commande refuse de remplacer un fichier existant.
+
+```bash
+python - <<'PY'
+from pathlib import Path
+import os
+import secrets
+
+os.umask(0o077)
+with open(".env", "x") as output:
+    for line in Path(".env.example").read_text().splitlines():
+        if line.endswith("=replace_me"):
+            line = line.split("=")[0] + "=" + secrets.token_urlsafe(48)
+        print(line, file=output)
+PY
+```
+
+Avec un volume existant, conserver les identifiants PostgreSQL initiaux.
+Compose et Pydantic lisent le fichier `.env` à la racine. Les variables
+exportées sont prioritaires. Utiliser les champs `POSTGRES_*` de l’exemple.
+L’ancienne variable `DATABASE_URL` n’est plus lue. Garder `APP_ENV` non
+défini pour le développement local. Renouveler la clé JWT invalide les
+jetons précédents.
+
+```bash
+docker compose config -q
+docker compose up -d --wait postgres
+cd apps/api
+alembic current
+```
+
+Sur une nouvelle base vide uniquement, exécuter `alembic upgrade head`.
+Sur une base existante, vérifier la révision avant toute migration.
+
+```bash
+alembic check
+uvicorn cybersafe_api.main:app --reload
+```
+
+La route de santé est disponible sur `http://127.0.0.1:8000/health`.
+
+## Tests de l’API
+
+Depuis la racine, avec le même environnement virtuel. Le service de test
+possède son propre volume. La connexion contrôle la base et le rôle
+`cybersafe_test` sur le port 5433 avant les migrations et les tests.
+
+```bash
+source .venv/bin/activate
+docker compose up -d --wait postgres-test
+cd apps/api
+APP_ENV=test alembic current
+APP_ENV=test alembic upgrade head
+APP_ENV=test alembic check
+pytest -q
+ruff check src tests alembic/env.py
+ruff format --check src tests alembic/env.py
+```
+
+Pytest force le mode test avant la collecte. Les sessions FastAPI utilisent
+des points de sauvegarde afin que les validations internes restent dans
+une transaction annulée après chaque test. Les séquences PostgreSQL peuvent
+continuer à avancer.
+
+Voir la [feuille de route](docs/ROADMAP.md) et le [journal](docs/journal/PROGRESS.md).
 
 ## Documentation
 
