@@ -254,6 +254,31 @@ uvicorn cybersafe_api.main:app --reload
 
 La route de santé est disponible sur `http://127.0.0.1:8000/health`.
 
+## Authentification de l’API
+
+| Méthode et route | Accès | Réponse en cas de succès |
+| --- | --- | --- |
+| `POST /api/v1/auth/register` | Public | 201, profil |
+| `POST /api/v1/auth/login` | Public | 200, jeton Bearer |
+| `GET /api/v1/auth/me` | Bearer | 200, profil du compte actif |
+| `POST /api/v1/analysis` | Public | Résultat de l’analyse |
+
+Pour consulter son profil, transmettre le jeton de connexion dans l’en-tête
+`Authorization` avec le préfixe `Bearer`. Ne jamais le placer dans une URL
+ou un journal. Le profil contient uniquement `id`, `email`, `first_name`
+et `last_name`.
+
+Le serveur vérifie la signature HS256, la date d’émission `iat` et
+l’expiration `exp` en secondes Unix. Le champ `sub` contient l’identifiant
+PostgreSQL sous forme de chaîne décimale positive sans zéro initial.
+La dépendance `get_current_user` recharge le compte à chaque requête.
+Un jeton absent ou invalide, un compte absent ou désactivé entraînent
+la même réponse HTTP 401 avec `WWW-Authenticate: Bearer`.
+
+Pour protéger une route, déclarer un paramètre `current_user: CurrentUser`
+depuis `cybersafe_api.api.v1.dependencies`. Vérifier ensuite les droits
+sur chaque ressource demandée.
+
 ## Tests de l’API
 
 Depuis la racine, avec le même environnement virtuel. Le service de test

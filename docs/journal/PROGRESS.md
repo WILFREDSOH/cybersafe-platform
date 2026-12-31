@@ -18,3 +18,16 @@ Validation locale sous Python 3.14.4 avec les [commandes du README](../../README
 Alembic ne détecte aucun écart sur les deux bases. Après les tests, 24 utilisateurs
 en développement comme avant et aucun en test. Versionnement à effectuer par
 le développeur.
+
+## 30 décembre 2026 — CS-006 et CS-007
+
+- CS-006 — Vérification des champs obligatoires sub, iat et exp, de la
+  signature HS256 et du format de l’identifiant PostgreSQL INTEGER.
+- CS-007 — Dépendance get_current_user et route GET /api/v1/auth/me.
+  La désactivation du compte bloque la requête suivante avec le même jeton.
+  L’analyse reste publique.
+
+102 tests réussis sur PostgreSQL de test, dont 31 cas supplémentaires.
+L’avertissement Starlette sur httpx persiste. Ruff valide 50 fichiers.
+Alembic ne détecte aucun écart à la révision 83315ad932dc sur les deux bases.
+Après validation, 24 utilisateurs en développement et zéro en test.
