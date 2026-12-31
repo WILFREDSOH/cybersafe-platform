@@ -1,9 +1,15 @@
+from __future__ import annotations
+
 from datetime import datetime
+from typing import TYPE_CHECKING
 
 from sqlalchemy import Boolean, DateTime, String, func
-from sqlalchemy.orm import Mapped, mapped_column
+from sqlalchemy.orm import Mapped, mapped_column, relationship
 
 from cybersafe_api.infrastructure.database.connection import Base
+
+if TYPE_CHECKING:
+    from .asset import Asset
 
 
 class User(Base):
@@ -62,3 +68,5 @@ class User(Base):
         onupdate=func.now(),
         nullable=False,
     )
+
+    assets: Mapped[list[Asset]] = relationship(back_populates="owner", passive_deletes="all")
