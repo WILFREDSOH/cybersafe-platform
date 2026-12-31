@@ -31,7 +31,7 @@ def isolated_database():
 
         app.dependency_overrides[get_db] = override_db
         try:
-            yield
+            yield connection
         finally:
             app.dependency_overrides.pop(get_db)
             transaction.rollback()

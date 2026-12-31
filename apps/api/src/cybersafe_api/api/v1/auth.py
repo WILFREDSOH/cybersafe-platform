@@ -1,8 +1,6 @@
-from typing import Annotated
+from fastapi import APIRouter, HTTPException, status
 
-from fastapi import APIRouter, Depends, HTTPException, status
-from sqlalchemy.orm import Session
-
+from cybersafe_api.api.v1.dependencies import CurrentUser, DbSession
 from cybersafe_api.api.v1.schemas.auth import (
     LoginRequest,
     RegisterRequest,
@@ -14,12 +12,9 @@ from cybersafe_api.application.auth import (
     InvalidCredentialsError,
     UserAlreadyExistsError,
 )
-from cybersafe_api.infrastructure.database.connection import get_db
 from cybersafe_api.infrastructure.database.repositories.user import UserRepository
 
 router = APIRouter(prefix="/auth", tags=["Authentication"])
-
-DbSession = Annotated[Session, Depends(get_db)]
 
 
 @router.post(
@@ -75,3 +70,9 @@ def login(
         ) from None
 
     return TokenResponse(access_token=access_token)
+
+
+@router.get("/me", response_model=UserResponse, responses={401: {"description": "Non authentifié"}})
+def read_current_user(current_user: CurrentUser) -> UserResponse:
+    """Return the authenticated user's profile."""
+    return UserResponse.model_validate(current_user)
