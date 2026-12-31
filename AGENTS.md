@@ -2,17 +2,25 @@
 
 ## 1. Vision du projet
 
-Cybersafe est une plateforme de cybersécurité destinée aux étudiants, ax particuliers, aux familles, aux associations et aux entreprises.
+CyberSafe s’adresse aux particuliers et aux étudiants, puis aux familles, aux PME et aux associations.
 
 Le projet vise à fournir des outils accessibles de protection, d'analyse des risques et de sensibilisation à la cybersécurité.
 
-Le développement doit prvilégier la sécurité, la simplicité, la maintenabilité et la qualité du produit.
+Le développement doit privilégier la sécurité, la simplicité, la maintenabilité et la qualité du produit.
 
 ## 2. Objectifs des versions
 
 ### Version 1
 
-La priorité est de livrer une plateforme fonctionnelle, sécurisée et utilisable.
+La V1 vise un espace individuel complet, accessible publiquement sur
+Internet. Les données personnelles restent protégées par les contrôles
+d’accès du serveur. Le budget initial d’hébergement est de 0 € par mois.
+Vérifier les limites des offres gratuites et les conditions de sauvegarde
+avant toute mise en ligne.
+
+Conserver le monolithe modulaire. Préserver la possibilité d’ajouter des
+espaces partagés pour les familles, PME et associations sans implémenter
+leurs rôles, groupes ou permissions en V1. Réserver toute IA à la V2.
 
 Le périmètre comprend :
 
@@ -196,6 +204,11 @@ comme secrets de production.
 
 ## 11. Frontend
 
+- Livrer chaque parcours en français par défaut et en anglais, avec les thèmes clair et sombre.
+- Réutiliser les variables CSS communes. Privilégier CSS et les API natives pour les animations.
+- Respecter la réduction des mouvements et préserver le clavier, les contrastes et les performances mobiles.
+- Présenter uniquement des fonctionnalités disponibles et des données réelles. Identifier clairement les rubriques futures.
+
 - Utiliser des composants réutilisables lorsque cela est pertinent.
 - Respecter les conventions TypeScript.
 - Éviter les données fictives dans les fonctionnalités finalisées.
@@ -249,7 +262,7 @@ Préfixes recommandés :
 - perf: optimisation.
 - ci: intégration continue.
 
-Toutes les opérations de versionnement sont réservées au développeur.
+Le responsable du projet effectue les validations manuelles, les commits et les publications GitHub. Toutes les opérations de versionnement lui sont réservées.
 Ne jamais exécuter `git add`, `git commit` ou `git push`, ni modifier
 l’historique Git. Ne créer aucune branche sans autorisation explicite.
 Limiter les vérifications à la lecture de l’état du dépôt et des différences.
