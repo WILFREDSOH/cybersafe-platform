@@ -304,6 +304,74 @@ continuer à avancer.
 
 Voir la [feuille de route](docs/ROADMAP.md) et le [journal](docs/journal/PROGRESS.md).
 
+## Interface web
+
+Depuis la racine avec Node.js 24 et pnpm, installer les dépendances puis
+démarrer Vite. L’API doit être accessible pour utiliser les formulaires.
+
+```bash
+pnpm install --frozen-lockfile
+cd apps/web
+pnpm dev
+```
+
+Ouvrir http://localhost:5173. Le client cible par défaut
+`http://localhost:8000/api/v1`. Pour changer de serveur, définir
+`VITE_API_URL` avec le préfixe `/api/v1`. Cette valeur est publique.
+
+### Parcours et responsabilités
+
+- `/` est publique. Les visiteurs peuvent rejoindre l’inscription ou la
+  connexion. Les personnes connectées peuvent accéder à leur espace et
+  démarrer une analyse. Le logo permet de revenir à l’accueil.
+
+- `/register` et `/login` partagent `AuthForm`. La confirmation du mot de
+  passe reste dans le formulaire. L’inscription redirige vers la connexion
+  avec un indicateur de succès sans adresse e-mail.
+- `AuthProvider` publie la session en mémoire uniquement après la connexion
+  et la lecture réussie de `GET /auth/me`. Recharger la page ferme la session.
+  Le navigateur peut retenir la langue et le thème.
+- `session.ts` utilise `exp` pour programmer la sortie et vérifie l’heure au
+  retour sur l’onglet. La signature et les droits restent contrôlés par l’API.
+  Les requêtes privées doivent passer le jeton en troisième argument de
+  `apiRequest`. Un 401 invalide uniquement la session qui a lancé la requête.
+  Un échec de connexion ne déclenche pas ce mécanisme.
+- `ProtectedRoute` gère la navigation. `DashboardLayout` conserve le menu et
+  l’en-tête autour de la page active grâce à `Outlet`. Le profil en lecture
+  seule affiche les données reçues à la connexion.
+- `/dashboard`, `/profile` et `/analysis` nécessitent une session dans
+  l’interface. L’API d’analyse reste publique. Seuls les cinq facteurs
+  pondérés et le résumé lui sont transmis. Quitter la page efface le résultat
+  affiché. Aucun historique n’est enregistré.
+
+### Présentation et accessibilité
+
+Les variables de `apps/web/src/index.css` regroupent couleurs, typographies,
+espacements, rayons, ombres et durées. Les composants partagent les mêmes
+états de focus et de chargement. `Notice` annonce les erreurs et confirmations.
+La barre de résultat utilise uniquement le score retourné par l’API.
+
+L’illustration de l’accueil est un SVG intégré. Les animations CSS sont
+activées uniquement en l’absence de préférence de réduction des mouvements.
+Le bouton de pause suspend les effets décoratifs dans l’onglet jusqu’à leur
+reprise ou au rechargement. Il disparaît si le système réduit les mouvements.
+Les cartes et les trois étapes restent visibles sans IntersectionObserver.
+Chaque nouvelle réponse d’analyse recrée la barre de progression, même si
+le score est identique. Le texte du résultat reste disponible immédiatement.
+Ces effets ne retardent ni l’envoi des formulaires ni la navigation.
+
+### Contrôles web
+
+Depuis `apps/web`, les tests Node simulent le temps et les réponses HTTP
+sans contacter PostgreSQL.
+
+```bash
+pnpm test
+pnpm lint
+pnpm exec tsc --noEmit -p tsconfig.app.json
+pnpm build
+```
+
 ## Documentation
 
 Project documentation will be progressively added under:

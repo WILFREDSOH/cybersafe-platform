@@ -31,3 +31,51 @@ le développeur.
 L’avertissement Starlette sur httpx persiste. Ruff valide 50 fichiers.
 Alembic ne détecte aucun écart à la révision 83315ad932dc sur les deux bases.
 Après validation, 24 utilisateurs en développement et zéro en test.
+
+## 31 décembre 2026 — CS-008.4, CS-008.5 et CS-009
+
+Départ sur main au commit `ba1e304`. Le formulaire partagé respecte le
+contrat d’inscription. La session en mémoire est créée après vérification
+du profil par FastAPI. Les requêtes obsolètes et temporisateurs sont
+neutralisés pour éviter les déconnexions tardives. L’espace personnel
+intègre le profil et l’analyse existante avec deux thèmes et deux langues.
+
+Lint, vérification TypeScript et build réussis avant et après intervention.
+Dix tests Node réussis sur l’authentification et l’expiration. Contrôle
+ponctuel du build sous Chromium avec API simulée aux largeurs 320, 390,
+768 et 1280 px. Parcours vérifiés avec erreurs d’inscription, double envoi,
+connexion, profil, analyse, réinitialisation, préférences, expiration et sortie.
+La validation de bout en bout avec FastAPI reste à effectuer.
+
+Aucun changement backend ni migration. Lecture seule en développement
+avec 25 comptes dont les dates de création précèdent le commit de référence.
+
+### Complément V1 — Accueil et expérience utilisateur
+
+La charte et la feuille de route précisent le périmètre individuel,
+l’hébergement initial à 0 € par mois et le report de l’IA à la V2.
+La route publique `/` présente les fonctions disponibles. Le SVG intégré
+et les transitions CSS évitent une dépendance d’animation supplémentaire.
+Les notifications et la barre du score suivent les réponses de l’API.
+
+Après intégration, lint, TypeScript, les 10 tests Node et le build réussissent.
+Sous Chromium avec API simulée, contrôle de l’accueil public et connecté,
+du défilement, de la réduction des mouvements et des parcours précédents.
+Validation manuelle et publication réservées au responsable du projet.
+
+## 31 décembre 2026 — CS-009.1
+
+Le responsable a validé 20 critères sur 27 avec FastAPI. Les animations
+d’entrée s’arrêtaient après une seule lecture et les cartes dépendaient de
+ViewTimeline. Les effets décoratifs fonctionnent désormais en boucle avec
+pause et respect de la réduction des mouvements. IntersectionObserver
+déclenche les apparitions au défilement. Le tableau de bord utilise une
+grille adaptative et conserve le prénom fourni par le profil.
+
+Lint, TypeScript, 10 tests Node et build réussis. Contrôles ponctuels
+Playwright sur Chromium et Firefox avec authentification simulée. Mesures
+des positions et opacités après six secondes, tests du clavier et des
+largeurs de 320 à 1920 px. Sur chaque navigateur, deux appels au moteur
+FastAPI via TestClient en mode test ont renvoyé 50/100 et le niveau high.
+La barre a progressé deux fois jusqu’à 50 %. L’appréciation de la fluidité
+et la validation finale des sept critères restent au responsable.
