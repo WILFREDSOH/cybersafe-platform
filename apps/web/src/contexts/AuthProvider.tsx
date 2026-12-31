@@ -1,38 +1,18 @@
-
-import { useState } from 'react'
-
-import type { ReactNode } from 'react'
-
+import { useEffect, useState, type ReactNode } from 'react'
 import { AuthContext } from './AuthContext'
-import { login as loginRequest, getCurrentUser } from '../api/auth'
+import { createSessionManager, type Session } from './session'
 
-import type { LoginRequest, User } from '../types/auth'
+export function AuthProvider({ children }: { children: ReactNode }) {
+  const [session, setSession] = useState<Session | null>(null)
+  const [expired, setExpired] = useState(false)
+  const [manager] = useState(() =>
+    createSessionManager((next, timedOut) => {
+      setSession(next)
+      setExpired(timedOut)
+    }),
+  )
 
-interface AuthProviderProps {
-  children: ReactNode
-}
-
-interface AuthSession {
-  user: User
-  token: string
-}
-
-export function AuthProvider({ children }: AuthProviderProps) {
-  const [session, setSession] = useState<AuthSession | null>(null)
-
-  async function login(credentials: LoginRequest): Promise<void> {
-    const response = await loginRequest(credentials)
-    const user = await getCurrentUser(response.access_token)
-
-    setSession({
-      user,
-      token: response.access_token,
-    })
-  }
-
-  function logout(): void {
-    setSession(null)
-  }
+  useEffect(() => manager.dispose, [manager])
 
   return (
     <AuthContext.Provider
@@ -40,8 +20,9 @@ export function AuthProvider({ children }: AuthProviderProps) {
         user: session?.user ?? null,
         token: session?.token ?? null,
         isAuthenticated: session !== null,
-        login,
-        logout,
+        expired,
+        login: manager.login,
+        logout: manager.logout,
       }}
     >
       {children}

@@ -1,53 +1,68 @@
-
-import { useNavigate } from 'react-router-dom'
-
+import { Link } from 'react-router-dom'
+import { usePreferences } from '../contexts/PreferencesContext'
 import { useAuth } from '../hooks/useAuth'
 
-import '../styles/auth.css'
-
 export default function DashboardPage() {
-  const { user, logout } = useAuth()
-  const navigate = useNavigate()
-
-  function handleLogout() {
-    logout()
-    navigate('/login', { replace: true })
-  }
-
+  const { user } = useAuth()
+  const { t } = usePreferences()
   return (
-    <main className="auth-page">
-      <header className="auth-brand">
-        Cyber<span>Safe</span>
-      </header>
-
-      <section className="auth-card">
-        <div className="auth-heading">
-          <h1>Bienvenue, {user?.first_name}</h1>
-          <p>Vous êtes connecté à votre espace CyberSafe.</p>
+    <>
+      <span className="kicker">{t('Tableau de bord', 'Dashboard')}</span>
+      <h1>
+        {t('Bonjour', 'Hello')}, {user?.first_name}
+      </h1>
+      <section className="panel banner">
+        <div>
+          <h2>
+            {t(
+              'Évaluez votre sécurité numérique',
+              'Assess your digital security',
+            )}
+          </h2>
+          <p>
+            {t(
+              'Ajustez cinq facteurs pour obtenir votre score et votre niveau de risque.',
+              'Adjust five factors to get your score and risk level.',
+            )}
+          </p>
+          <Link className="primary" to="/analysis">
+            {t('Nouvelle analyse', 'New analysis')} →
+          </Link>
         </div>
-
-        <div className="auth-form">
-          <div>
-            <strong>Nom complet</strong>
-            <p>
-              {user?.first_name} {user?.last_name}
-            </p>
-          </div>
-
-          <div>
-            <strong>Adresse e-mail</strong>
-            <p>{user?.email}</p>
-          </div>
-
-          <button
-            type="button"
-            className="auth-submit"
-            onClick={handleLogout}
-          >
-            Se déconnecter
-          </button>
+        <div className="orbit" aria-hidden="true">
+          <img src="/favicon.svg" alt="" />
         </div>
       </section>
-    </main>
+      <div className="overview">
+        <section className="panel">
+          <h2>{t('Historique des analyses', 'Analysis history')}</h2>
+          <p>
+            {t(
+              'Vos analyses ne sont pas enregistrées. Notez votre score avant de quitter la page pour pouvoir le comparer plus tard.',
+              'Analyses are not saved. Note your score before leaving the page to compare it later.',
+            )}
+          </p>
+        </section>
+        <section className="panel">
+          <h2>{t('Avant de commencer', 'Before you start')}</h2>
+          <p>
+            {t(
+              'Évaluez vos pratiques sans saisir de mot de passe ni de donnée personnelle dans le résumé.',
+              'Assess your habits without including passwords or personal details in the summary.',
+            )}
+          </p>
+          <Link to="/analysis">
+            {t('Voir les cinq facteurs', 'View the five factors')} →
+          </Link>
+        </section>
+        <section className="panel">
+          <h2>{t('Mon profil', 'My profile')}</h2>
+          <p>{user?.email}</p>
+          <Link to="/profile">
+            {t('Consulter mon profil', 'View my profile')} →
+          </Link>
+        </section>
+      </div>
+    </>
   )
 }

@@ -1,48 +1,48 @@
 const API_URL = (
-    import.meta.env.VITE_API_URL ??
-    'http://localhost:8000/api/v1'
+  import.meta.env?.VITE_API_URL ?? 'http://localhost:8000/api/v1'
 ).replace(/\/+$/, '')
 
-export class ApiError extends Error{
-    readonly status: number
+export class ApiError extends Error {
+  readonly status: number
 
-    constructor(message: string, status: number){
-        super(message)
-        this.name = 'ApiError'
-        this.status = status
-    }
+  constructor(status: number) {
+    super(`HTTP ${status}`)
+    this.name = 'ApiError'
+    this.status = status
+  }
+}
+
+type UnauthorizedHandler = (token: string) => void
+const handlers = new Set<UnauthorizedHandler>()
+
+export function onUnauthorized(handler: UnauthorizedHandler) {
+  handlers.add(handler)
+  return () => {
+    handlers.delete(handler)
+  }
 }
 
 export async function apiRequest<T>(
-    path: string,
-    options: RequestInit = {},
-    token?: string,
-): Promise<T>{
-    const headers = new Headers(options.headers)
+  path: string,
+  options: RequestInit = {},
+  token?: string,
+): Promise<T> {
+  const headers = new Headers(options.headers)
+  if (options.body && !headers.has('Content-Type')) {
+    headers.set('Content-Type', 'application/json')
+  }
+  if (token) headers.set('Authorization', `Bearer ${token}`)
 
-    if (options.body && !headers.has('Content-Type')){
-        headers.set('Content-Type', 'application/json')
+  // A late response must not invalidate a subsequent login, even with an identical JWT.
+  const listeners = token ? [...handlers] : []
+  const response = await fetch(`${API_URL}${path}`, { ...options, headers })
+  if (!response.ok) {
+    if (response.status === 401 && token) {
+      for (const listener of listeners) {
+        if (handlers.has(listener)) listener(token)
+      }
     }
-
-    if (token){
-        headers.set('Authorization', `Bearer ${token}`)
-    }
-
-    const response = await fetch(`${API_URL}${path}`, {
-        ...options,
-        headers,
-    })
-
-    if(!response.ok){
-        const data = await response.json().catch(() => null)
-
-        const message =
-            typeof data?.detail === 'string'
-              ? data.detail
-              : `Erreur API (${response.status})`
-
-        throw new ApiError(message, response.status)
-    }
-
-    return (await response.json()) as T
+    throw new ApiError(response.status)
+  }
+  return response.json()
 }
