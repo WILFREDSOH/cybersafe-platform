@@ -79,3 +79,24 @@ largeurs de 320 à 1920 px. Sur chaque navigateur, deux appels au moteur
 FastAPI via TestClient en mode test ont renvoyé 50/100 et le niveau high.
 La barre a progressé deux fois jusqu’à 50 %. L’appréciation de la fluidité
 et la validation finale des sept critères restent au responsable.
+
+## 31 décembre 2026 — CS-010
+
+Départ sur main au commit `4f953f9`. Inventaire privé individuel avec
+recherche, filtres, pagination, modification, archivage et restauration.
+L’interface bilingue affiche les actifs et le tableau de bord utilise le total
+et les trois créations actives les plus récentes. Le titre mobile de la
+section « Comment ça marche ? » conserve sa ponctuation sur la même ligne.
+
+Migration `ed4477bb5060` examinée puis appliquée uniquement sur PostgreSQL
+de test. Le SQL des deux révisions a aussi été vérifié dans un schéma
+neuf au sein d’une transaction annulée. Les contraintes d’énumération
+explicites dans le modèle évitent les faux écarts Alembic.
+
+130 tests backend réussis, avec l’avertissement Starlette déjà connu.
+Ruff conforme et aucun écart Alembic en test. Côté web, 11 tests réussis,
+lint, TypeScript et build conformes. Parcours Chromium avec FastAPI réel
+et transaction de test annulée, y compris inscription, profil, inventaire,
+compteur, recherche, archive, restauration, clavier et affichage mobile.
+La sauvegarde, la migration du développement, la validation manuelle et
+le versionnement restent au responsable.

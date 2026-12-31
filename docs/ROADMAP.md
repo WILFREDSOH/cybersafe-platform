@@ -33,17 +33,40 @@ Les transitions respectent la préférence de réduction des mouvements.
 Les futurs graphiques utiliseront les données réelles des modules concernés.
 
 CS-009.1 améliore les animations, la navigation clavier et la disposition
-du tableau de bord. Le responsable a validé 20 critères sur 27 avec FastAPI
-avant cette intervention. Les sept critères visuels et de navigation restent
-à réévaluer manuellement après les contrôles automatisés. L’historique, les actifs,
-les risques, les actions, la formation et les paramètres restent à développer.
+du tableau de bord. Le responsable a validé les parcours d’identité, de
+session et d’espace personnel.
 
-Avant de clôturer le sprint, revoir les critères de validation d’Identity.
-Les futurs modules privés devront contrôler les droits sur leurs ressources.
+## Sprint 2 — Asset Management
+
+- CS-010 — Inventaire individuel privé, dix catégories avec icônes SVG,
+  recherche, filtres, édition, archivage, restauration et aperçu des trois
+  derniers ajouts. Validation locale sur PostgreSQL de test. La migration
+  de développement et la publication restent au responsable.
+- CS-010.1 — Carte interactive des actifs à concevoir ultérieurement.
+
+## Évaluation automatique à venir
+
+CS-011 et CS-012 remplaceront la saisie manuelle des scores par des
+questionnaires et des évaluations adaptés au type d’actif. Conserver
+l’analyse existante pendant la transition. L’importance représente
+l’impact métier. Elle ne donne aucun score. Un actif sans évaluation
+reste « Non évalué ».
+
+Les futurs questionnaires, évaluations, recommandations et événements
+d’historique pourront référencer `assets.id`. Chaque accès devra vérifier le
+propriétaire. La fraîcheur des données et les événements pertinents
+détermineront si une réévaluation est utile.
+
+- Création ou modification d’un actif.
+- Mise à jour d’un questionnaire.
+- Nouvelle observation technique autorisée.
+- Connexion avec une évaluation devenue ancienne.
+- Archivage ou restauration d’un actif.
+
+CS-010 ne déclenche aucun scan ni aucune évaluation automatique.
 
 ## Sprints suivants
 
-2. Asset Management
 3. Analysis — moteur intégré, historique à développer
 4. Decision Engine
 5. Learning

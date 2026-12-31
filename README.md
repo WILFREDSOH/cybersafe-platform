@@ -279,6 +279,14 @@ Pour protéger une route, déclarer un paramètre `current_user: CurrentUser`
 depuis `cybersafe_api.api.v1.dependencies`. Vérifier ensuite les droits
 sur chaque ressource demandée.
 
+## Actifs numériques
+
+La page privée `/assets` permet de gérer les appareils et services du compte.
+Le tableau de bord affiche le nombre d’actifs en service et les trois derniers
+ajouts. Appliquer la migration `ed4477bb5060` sur la base concernée avant
+d’utiliser ce module. Pour un environnement existant, consulter la
+[procédure de sauvegarde et les contrats de l’API](docs/api/assets.md).
+
 ## Tests de l’API
 
 Depuis la racine, avec le même environnement virtuel. Le service de test
@@ -339,7 +347,7 @@ Ouvrir http://localhost:5173. Le client cible par défaut
 - `ProtectedRoute` gère la navigation. `DashboardLayout` conserve le menu et
   l’en-tête autour de la page active grâce à `Outlet`. Le profil en lecture
   seule affiche les données reçues à la connexion.
-- `/dashboard`, `/profile` et `/analysis` nécessitent une session dans
+- `/dashboard`, `/assets`, `/profile` et `/analysis` nécessitent une session dans
   l’interface. L’API d’analyse reste publique. Seuls les cinq facteurs
   pondérés et le résumé lui sont transmis. Quitter la page efface le résultat
   affiché. Aucun historique n’est enregistré.
