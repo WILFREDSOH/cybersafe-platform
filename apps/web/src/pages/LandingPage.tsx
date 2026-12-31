@@ -151,7 +151,7 @@ export default function LandingPage() {
           </div>
         </section>
         <section className="steps">
-          <h2>{t('Comment ça marche ?', 'How it works')}</h2>
+          <h2>{t('Comment ça marche ?', 'How it works')}</h2>
           <ol>
             {steps.map((step, index) => (
               <li key={index}>

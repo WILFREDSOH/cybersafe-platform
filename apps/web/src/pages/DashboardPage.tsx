@@ -1,3 +1,4 @@
+import AssetOverview from '../components/AssetOverview'
 import { Link } from 'react-router-dom'
 import { usePreferences } from '../contexts/PreferencesContext'
 import { useAuth } from '../hooks/useAuth'
@@ -33,6 +34,7 @@ export default function DashboardPage() {
           <img src="/favicon.svg" alt="" />
         </div>
       </section>
+      <AssetOverview />
       <div className="overview">
         <section className="panel">
           <h2>{t('Historique des analyses', 'Analysis history')}</h2>

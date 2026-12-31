@@ -1,3 +1,5 @@
+import AssetsPage from './pages/AssetsPage'
+import './styles/assets.css'
 import { useEffect, useRef } from 'react'
 import { Navigate, Route, Routes, useLocation } from 'react-router-dom'
 import { PreferencesProvider } from './contexts/PreferencesProvider'
@@ -31,6 +33,7 @@ export default function App() {
         <Route element={<ProtectedRoute />}>
           <Route element={<DashboardLayout />}>
             <Route path="/dashboard" element={<DashboardPage />} />
+            <Route path="/assets" element={<AssetsPage />} />
             <Route path="/analysis" element={<AnalysisPage />} />
             <Route path="/profile" element={<ProfilePage />} />
           </Route>

@@ -16,6 +16,11 @@ export default function DashboardLayout() {
       t('Tableau de bord', 'Dashboard'),
       'M3 3h7v7H3z M14 3h7v7h-7z M3 14h7v7H3z M14 14h7v7h-7z',
     ],
+    [
+      '/assets',
+      t('Actifs', 'Assets'),
+      'M12 2 2 7v10l10 5 10-5V7zM2 7l10 5 10-5M12 12v10',
+    ],
     ['/analysis', t('Analyses', 'Analyses'), 'M3 21h18M5 17v-6m7 6V3m7 14V8'],
     [
       '/profile',
@@ -79,7 +84,6 @@ export default function DashboardLayout() {
           ))}
           <h2 className="kicker">{t('Indisponible', 'Unavailable')}</h2>
           {[
-            t('Actifs', 'Assets'),
             t('Risques', 'Risks'),
             t('Actions', 'Actions'),
             t('Formation', 'Training'),
